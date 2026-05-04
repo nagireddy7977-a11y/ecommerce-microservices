@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: order-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/testuserdb
+    username: postgres
+    password: Nagi7977
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+
+server:
+  port: 8082
+
+logging:
+  level:
+    root: INFO
+    com.ecommerce.order_service: DEBUG
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      userservice:
+        registerHealthIndicator: true
+        slidingWindowSize: 5
+        minimumNumberOfCalls: 3
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 2
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+
+  timelimiter:
+    instances:
+      userservice:
+        timeoutDuration: 3s

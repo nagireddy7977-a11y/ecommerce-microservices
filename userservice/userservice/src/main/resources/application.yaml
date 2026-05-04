@@ -1,0 +1,24 @@
+spring:
+  application:
+    name:userservice
+  datasource:
+    url:
+      jdbc:postgresql://localhost:5432/testuserdb
+    username: postgres
+    password: Nagi7977
+  jpa:
+      hibernate:
+        ddl-auto: update
+        show-sql: true
+  server:
+      port: 8080
+  logging:
+    level:
+      root: INFO
+      com.ecommerce.userservice: DEBUG
+
+    pattern:
+      console: "%d{yyyy-MM-dd:mm:ss} [%thread] %-5level %logger - %msg%n"
+
+    file:
+      name: logs/app.log
